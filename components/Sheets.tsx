@@ -2,6 +2,8 @@ import { isTodo, resumeHref, shown, site, tidy, visible } from "@/content/site";
 import Console from "./Console";
 import Icon, { IconName } from "./Icons";
 import ProjectCard from "./ProjectCard";
+import ServiceCarousel from "./ServiceCarousel";
+import SkillTree from "./SkillTree";
 import SystemDiagram from "./SystemDiagram";
 import T from "./T";
 import TypedRole from "./TypedRole";
@@ -137,22 +139,7 @@ export default function Sheets() {
 
       <section className="sheet" id="services">
         <Head no="02" eyebrow="Services" title="What I do" lead="Where I spend most of my time as a developer." />
-        <div className="services">
-          {site.services.map((s) => (
-            <article className="card service" key={s.title} data-reveal>
-              <span className="service-icon">
-                <Icon name={s.icon as IconName} />
-              </span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <ul className="tags">
-                {s.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <ServiceCarousel />
       </section>
 
       <section className="sheet" id="work" data-stage="1">
@@ -255,22 +242,7 @@ export default function Sheets() {
 
       <section className="sheet" id="skills" data-stage="4">
         <Head no="06" eyebrow="Skills" title="Skills and tools" />
-        <div className="skills">
-          {site.skills
-            .filter((g) => shown(g.items).length > 0)
-            .map((g) => (
-              <div className="card skill" key={g.group} data-reveal>
-                <h3>{g.group}</h3>
-                <ul className="tags">
-                  {shown(g.items).map((s) => (
-                    <li key={s}>
-                      <T>{s}</T>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-        </div>
+        <SkillTree />
       </section>
 
       <section className="sheet" id="contact" data-stage="5">

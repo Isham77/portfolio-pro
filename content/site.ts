@@ -237,6 +237,66 @@ export const site = {
     { group: "Currently learning", items: ["FastAPI", "Django", "Microservices", "AWS", "CI/CD (GitHub Actions)", "Kafka", "Redis"] },
   ],
 
+  /**
+   * The Skills section, drawn as a tree that fans out to each group. `logo` is public/logos/<logo>.svg.
+   * `core` groups get an amber label; `learning` gets a dashed green branch.
+   */
+  skillTree: [
+    {
+      group: "Languages",
+      core: true,
+      items: [
+        { name: "Java", logo: "java" },
+        { name: "Python", logo: "python" },
+        { name: "C#", logo: "csharp" },
+        { name: "JavaScript", logo: "javascript" },
+        { name: "TypeScript", logo: "typescript" },
+        { name: "SQL" },
+      ],
+    },
+    {
+      group: "Backend",
+      core: true,
+      items: [
+        { name: "Spring Boot", logo: "spring" },
+        { name: ".NET", logo: "dotnetcore" },
+        { name: "Spring Security" },
+        { name: "REST APIs" },
+        { name: "Auth & sessions" },
+      ],
+    },
+    {
+      group: "Frontend",
+      items: [
+        { name: "React", logo: "react" },
+        { name: "Redux", logo: "redux" },
+        { name: "Vue.js", logo: "vuejs" },
+        { name: "Tailwind", logo: "tailwindcss" },
+        { name: "HTML / CSS", logo: "html5" },
+      ],
+    },
+    { group: "Databases", items: [{ name: "MySQL", logo: "mysql" }, { name: "PostgreSQL", logo: "postgresql" }] },
+    {
+      group: "Tools",
+      items: [
+        { name: "Git", logo: "git" },
+        { name: "Docker", logo: "docker" },
+        { name: "NPM", logo: "npm" },
+        { name: "WebView2" },
+        { name: "Agile" },
+      ],
+    },
+    {
+      group: "Concepts",
+      items: [{ name: "OOP" }, { name: "SOLID" }, { name: "Data structures" }, { name: "System integration" }],
+    },
+    {
+      group: "Learning",
+      learning: true,
+      items: ["FastAPI", "Django", "Microservices", "AWS", "CI/CD", "Kafka", "Redis"].map((name) => ({ name })),
+    },
+  ] as { group: string; core?: boolean; learning?: boolean; items: { name: string; logo?: string }[] }[],
+
   achievements: [
     "Java Full Stack Development – QSpiders",
     "SOLID Principles Every Developer Must Know – Scaler",
