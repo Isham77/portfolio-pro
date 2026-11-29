@@ -519,37 +519,270 @@ button {
   color: var(--dim);
 }
 
-/* About */
-.about {
+/* About: an ID badge hanging on a lanyard, beside the intro, a short commit line and two tag rows. */
+.about-story {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 214px minmax(0, 1fr);
+  gap: 30px;
   align-items: start;
 }
 
-.prose {
+/* The badge hangs from two amber straps that reach up towards the heading. */
+.badge-hang {
+  position: relative;
+  padding-top: 40px;
+}
+
+.badge-hang::before,
+.badge-hang::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  width: 3px;
+  height: 92px;
+  border-radius: 2px;
+  background: linear-gradient(var(--rust), var(--amber));
+}
+
+.badge-hang::before {
+  left: calc(50% - 21px);
+  transform: rotate(14deg);
+}
+
+.badge-hang::after {
+  left: calc(50% + 18px);
+  transform: rotate(-14deg);
+}
+
+.id-badge {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 18px;
+  border-radius: 16px;
+  background: #f3efe7;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+  color: #1b1d22;
+  transform: rotate(-3deg);
+}
+
+/* The slot the straps go through. */
+.id-badge::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 54px;
+  height: 44px;
+  margin-left: -27px;
+  border-radius: 0 0 10px 10px;
+  background: var(--ink);
+}
+
+.id-badge-top {
+  height: 70px;
+  background: linear-gradient(135deg, var(--amber), var(--rust));
+}
+
+.id-badge-ini {
   display: grid;
-  gap: 16px;
-  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
-  line-height: 1.55;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin: -32px 0 0 18px;
+  border: 3px solid #f3efe7;
+  border-radius: 16px;
+  background: #1b1d22;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.id-badge h3 {
+  margin: 10px 18px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b1d22;
+}
+
+.id-badge-role {
+  margin: 2px 18px 12px;
+  color: #6a6d75;
+  font-size: 13.5px;
+}
+
+.id-badge dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 18px;
+}
+
+.id-badge dt {
+  color: #8a8d95;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.id-badge dd {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.id-badge-code {
+  height: 26px;
+  margin: 14px 18px 0;
+  background: repeating-linear-gradient(90deg, #1b1d22 0 2px, transparent 2px 4px, #1b1d22 4px 5px, transparent 5px 8px);
+  opacity: 0.8;
+}
+
+.about-lead {
   color: var(--paper);
+  font-size: clamp(1.02rem, 1.3vw, 1.08rem);
+  line-height: 1.6;
 }
 
-/* Under the About paragraph: two short rows of tags instead of more paragraphs. */
-.about-points {
+/* The story as commits, oldest to newest, left to right. */
+.commits {
+  position: relative;
   display: grid;
-  gap: 18px;
-  margin-top: 24px;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.about-points h3 {
-  margin-bottom: 9px;
+.commits::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(214, 164, 91, 0.25), var(--amber) 70%, var(--rust));
+}
+
+.commit {
+  position: relative;
+  padding-top: 24px;
+}
+
+.commit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.commit.is-head::before {
+  background: var(--amber);
+  box-shadow: 0 0 0 5px var(--amber-soft);
+}
+
+.commit-hash {
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.commit-when {
+  display: block;
   color: var(--dim);
   font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.commit p {
+  margin-top: 4px;
+  color: var(--paper);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.commit-type {
+  display: block;
+  color: #8fb8ff;
+  font-family: var(--mono);
   font-size: 12px;
+}
+
+.about-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.about-tags h3 {
+  margin-bottom: 7px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Focused on: a checklist with small amber ticks. */
+.about-check {
+  display: grid;
+  gap: 6px;
+}
+
+.about-check li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+  font-size: 13.5px;
+}
+
+.about-check li::before {
+  content: "✓";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  background: rgba(214, 164, 91, 0.16);
+  color: var(--amber);
+  font-size: 11px;
+}
+
+/* Currently learning: soft green pills with a live dot, i.e. still in progress. */
+.about-wip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.about-wip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid rgba(127, 199, 154, 0.22);
+  border-radius: 999px;
+  background: rgba(127, 199, 154, 0.08);
+  color: #c9e8d3;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.about-wip li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(127, 199, 154, 0.18);
 }
 
 .tags-soft li {
@@ -557,20 +790,6 @@ button {
   color: var(--text);
 }
 
-.facts-card {
-  padding: 8px 20px;
-}
-
-.facts-card div {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.facts-card div:last-child {
-  border-bottom: 0;
-}
-
-.facts-card dt,
 .case dt,
 .contact-list dt {
   color: var(--dim);
@@ -579,120 +798,181 @@ button {
   letter-spacing: 0.04em;
 }
 
-.facts-card dd {
-  color: var(--paper);
-  font-weight: 600;
+/* Narrower screens: five commits side by side get too cramped, so they run down a vertical line. */
+@media (max-width: 1180px) {
+  .commits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-left: 26px;
+  }
+
+  .commits::before {
+    top: 6px;
+    bottom: 6px;
+    left: 5px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(rgba(214, 164, 91, 0.25), var(--amber) 70%, var(--rust));
+  }
+
+  .commit {
+    padding-top: 0;
+  }
+
+  .commit::before {
+    top: 4px;
+    left: -26px;
+  }
+
+  .commit-when {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  .commit-type {
+    display: inline;
+    margin-right: 6px;
+  }
 }
 
 /* Services */
-/* What I do: frosted-glass cards on a turning 3D ring (ServiceCarousel). The next card wears a
-   "Next" chip and a counter with dots sits underneath, so it's clear there are more. */
+/* What I do: a coverflow of frosted bronze-glass cards over a soft copper glow (ServiceCarousel).
+   The front card faces you; the next and previous ones turn away in 3D on either side. */
 .svc {
-  --w: 300px; /* card width */
-  --r: 210px; /* ring radius */
-  --turn: 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  --w: 290px; /* card width */
+  --spread: 188px; /* how far the side cards sit from the centre */
+  --tilt: 38deg; /* how far the side cards turn away */
+  --swing: 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+  /* Colours (bronze by default; .tone-crimson and .tone-ocean below swap them). */
+  --card-bg: linear-gradient(160deg, rgba(255, 240, 225, 0.16), rgba(255, 235, 215, 0.07));
+  --card-edge: rgba(255, 240, 225, 0.28);
+  --front-edge: rgba(255, 238, 215, 0.55);
+  --glow: rgba(240, 180, 110, 0.45);
+  --cover-bg: linear-gradient(160deg, rgba(60, 36, 20, 0.55), rgba(20, 12, 8, 0.55));
+  --pay: linear-gradient(135deg, #e2a35c, #8a4a22);
+  position: relative;
+  padding: 20px 0 10px;
   overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Soft copper curves behind the cards, like polished chrome. No box: it fades into the page on every side. */
+.svc::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 92%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 92%);
+  background:
+    radial-gradient(ellipse 46% 34% at 18% 32%, transparent 62%, rgba(255, 214, 170, 0.85) 64.5%, rgba(160, 82, 40, 0.7) 67%, transparent 71%),
+    radial-gradient(ellipse 40% 52% at 88% 66%, transparent 58%, rgba(255, 222, 180, 0.9) 60.5%, rgba(170, 90, 45, 0.7) 63.5%, transparent 68%),
+    radial-gradient(ellipse 30% 22% at 58% 12%, transparent 58%, rgba(240, 186, 130, 0.75) 61%, rgba(120, 60, 30, 0.5) 64%, transparent 68%),
+    radial-gradient(ellipse 34% 26% at 36% 90%, transparent 58%, rgba(235, 175, 120, 0.7) 61%, rgba(110, 55, 28, 0.5) 64%, transparent 68%),
+    radial-gradient(circle at 70% 30%, rgba(214, 140, 70, 0.35), transparent 45%),
+    radial-gradient(ellipse at center, rgba(44, 26, 15, 0.9), rgba(29, 18, 11, 0.6) 55%, transparent 80%);
+  filter: brightness(0.7) saturate(0.9);
 }
 
 .svc-stage {
   position: relative;
-  height: 330px;
-  perspective: 1300px;
+  height: 420px;
+  perspective: 1100px;
 }
 
-/* Coloured light behind the glass, so the frosting shows. */
-.svc-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
-}
-
-.svc-orb-warm {
-  left: 50%;
-  top: 30px;
-  width: 260px;
-  height: 260px;
-  margin-left: -130px;
-  background: radial-gradient(circle, rgba(226, 150, 60, 0.6), rgba(210, 98, 47, 0.25) 55%, transparent 72%);
-}
-
-.svc-orb-cool {
-  top: 110px;
-  width: 210px;
-  height: 210px;
-  background: radial-gradient(circle, rgba(80, 130, 200, 0.45), transparent 70%);
-}
-
-.svc-orb-l {
-  left: 4%;
-}
-
-.svc-orb-r {
-  right: 4%;
-}
-
-.svc-ring {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform var(--turn);
-}
-
-.svc-slot {
-  position: absolute;
-  top: 16px;
-  left: calc(var(--w) / -2);
-  width: var(--w);
-  transform-style: preserve-3d;
-  transform: rotateY(var(--slot)) translateZ(var(--r));
-}
-
-/* Frosted glass; back cards stay readable as a preview of what's coming. */
+/* Frosted warm glass. */
 .svc-card {
-  position: relative;
-  min-height: 290px;
-  border-radius: 18px;
-  border-color: rgba(255, 255, 255, 0.14);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.06));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 30px 60px -28px rgba(0, 0, 0, 0.9);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
-  opacity: 0.88;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  overflow: hidden;
+  border: 1px solid var(--card-edge);
+  border-radius: 20px;
+  background: var(--card-bg);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
   cursor: pointer;
-  transition: transform var(--turn), opacity 0.6s ease, border-color 0.3s ease, box-shadow 0.6s ease;
+  transition: transform var(--swing), opacity 0.5s ease, border-color 0.3s ease, box-shadow 0.5s ease;
+}
+
+/* Coverflow: the front card faces you, the others turn away on each side. */
+.svc-card.is-front {
+  z-index: 3;
+  cursor: default;
+  border: 1.5px solid var(--front-edge);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), 0 0 40px -10px var(--glow), 0 34px 70px -26px rgba(0, 0, 0, 0.95);
+  transform: none;
+}
+
+.svc-card.is-next {
+  z-index: 2;
+  opacity: 0.9;
+  transform: translateX(var(--spread)) rotateY(calc(var(--tilt) * -1)) scale(0.86);
+}
+
+.svc-card.is-prev {
+  z-index: 1;
+  opacity: 0.9;
+  transform: translateX(calc(var(--spread) * -1)) rotateY(var(--tilt)) scale(0.86);
+}
+
+.svc-card.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
 }
 
 .svc-card:not(.is-front):hover {
   opacity: 1;
-  border-color: rgba(214, 164, 91, 0.3);
+  border-color: var(--front-edge);
 }
 
-.svc-card.is-front {
-  opacity: 1;
-  cursor: default;
-  border-color: rgba(255, 220, 170, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 34px 70px -26px rgba(0, 0, 0, 0.95), 0 0 60px -24px rgba(214, 164, 91, 0.45);
+.svc-cover {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  background: var(--cover-bg);
 }
 
-.svc-card .service-icon {
-  border: 1px solid rgba(255, 220, 170, 0.18);
-  background: rgba(214, 164, 91, 0.18);
-  color: #f0c27c;
+.svc-body {
+  padding: 16px 20px 20px;
 }
 
-.svc-card .tags li {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
+.svc-body h3 {
+  color: #fff7ec;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.svc-body p {
+  margin-top: 6px;
+  color: #eadfd2;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.svc-body .tags {
+  margin-top: 12px;
+}
+
+.svc-body .tags li {
+  border-color: rgba(255, 240, 225, 0.25);
+  background: rgba(255, 240, 225, 0.08);
+  color: #fff7ec;
+  font-size: 11.5px;
 }
 
 /* The amber "Next" chip on the card that comes up next. */
 .svc-next-chip {
   position: absolute;
-  top: -12px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   padding: 4px 11px;
   border-radius: 999px;
   background: var(--amber);
@@ -701,54 +981,187 @@ button {
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 500;
-  animation: svc-chip-in 0.5s 0.4s ease both;
 }
 
-@keyframes svc-chip-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
+/* Cover drawings: a code window, a web page, a payment card. */
+.cv-code,
+.cv-web {
+  position: absolute;
+  inset: 18px 18px 0;
+  border-radius: 10px 10px 0 0;
 }
 
-/* Arrows on the left and right edges of the carousel, halfway down. */
+.cv-code {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 0;
+  background: #0d0f12;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  white-space: nowrap;
+}
+
+.cv-code-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.cv-code-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e0533d;
+}
+
+.cv-code-dots i:nth-child(2) {
+  background: var(--amber);
+}
+
+.cv-code-dots i:nth-child(3) {
+  background: var(--green);
+}
+
+.cv-k {
+  color: var(--amber);
+}
+
+.cv-s {
+  color: var(--green);
+}
+
+.cv-a {
+  color: #8fb8ff;
+}
+
+.cv-web {
+  overflow: hidden;
+  background: #f3f0ea;
+}
+
+.cv-web-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding-left: 8px;
+  background: #dcd7ce;
+}
+
+.cv-web-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8b1a5;
+}
+
+.cv-web-nav {
+  width: 40%;
+  height: 12px;
+  margin: 10px 12px;
+  border-radius: 4px;
+  background: #c9c2b5;
+}
+
+.cv-web-hero {
+  height: 46px;
+  margin: 0 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--amber), var(--rust));
+}
+
+.cv-web-row {
+  display: flex;
+  gap: 6px;
+  margin: 8px 12px;
+}
+
+.cv-web-row i {
+  flex: 1;
+  height: 36px;
+  border-radius: 6px;
+  background: #ddd6ca;
+}
+
+.cv-pay {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 210px;
+  height: 128px;
+  margin-left: -105px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--pay);
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.cv-pay-chip {
+  width: 30px;
+  height: 22px;
+  margin: 14px 0 12px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #f6d98a, #c99a3c);
+}
+
+.cv-pay-num {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+}
+
+.cv-pay-ok {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 10px;
+}
+
+/* Arrows on the left and right edges of the panel, halfway down. */
 .svc-arrow {
   position: absolute;
   top: 50%;
   z-index: 5;
   margin-top: -24px;
   border-radius: 50%;
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(22, 25, 28, 0.7);
+  border-color: rgba(255, 240, 225, 0.25);
+  background: rgba(20, 12, 8, 0.6);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
 .svc-prev {
-  left: 0;
+  left: 14px;
 }
 
 .svc-next {
-  right: 0;
+  right: 14px;
 }
 
-/* "01 / 03" and dots under the ring. */
+/* "01 / 03" and dots under the cards. */
 .svc-foot {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .svc-count {
-  color: var(--dim);
+  color: #d8cbbb;
   font-family: var(--mono);
   font-size: 13px;
 }
 
 .svc-count b {
-  color: var(--paper);
+  color: #fff7ec;
   font-weight: 500;
 }
 
@@ -763,7 +1176,7 @@ button {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--line-strong);
+  background: rgba(255, 240, 225, 0.25);
   transition: width 0.3s ease, background 0.3s ease;
 }
 
@@ -772,14 +1185,43 @@ button {
   background: var(--amber);
 }
 
+/* Crimson: deep red glass with a pink-red glow. */
+.svc.tone-crimson {
+  --card-bg: linear-gradient(180deg, rgba(255, 200, 215, 0.1), rgba(120, 20, 50, 0.12));
+  --card-edge: rgba(255, 150, 175, 0.25);
+  --front-edge: rgba(255, 120, 150, 0.8);
+  --glow: rgba(255, 60, 110, 0.6);
+  --cover-bg: linear-gradient(160deg, #4a1222, #1a0a10);
+  --pay: linear-gradient(135deg, #ff5a7a, #8a0f30);
+}
+
+/* Ocean: night-blue glass with a teal glow. */
+.svc.tone-ocean {
+  --card-bg: linear-gradient(180deg, rgba(190, 235, 255, 0.1), rgba(20, 60, 90, 0.14));
+  --card-edge: rgba(150, 215, 240, 0.25);
+  --front-edge: rgba(150, 215, 240, 0.75);
+  --glow: rgba(90, 170, 200, 0.55);
+  --cover-bg: linear-gradient(160deg, #15324a, #0c1622);
+  --pay: linear-gradient(135deg, #3a8fc0, #1f4f86);
+}
+
+.svc.tone-crimson::before,
+.svc.tone-ocean::before {
+  filter: none;
+  background: radial-gradient(ellipse 40% 45% at 50% 45%, var(--light), transparent 75%);
+}
+
+.svc.tone-crimson {
+  --light: rgba(220, 30, 80, 0.42);
+}
+
+.svc.tone-ocean {
+  --light: rgba(60, 140, 200, 0.4);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .svc-ring,
   .svc-card {
     transition: opacity 0.3s ease;
-  }
-
-  .svc-next-chip {
-    animation: none;
   }
 }
 
@@ -1612,7 +2054,6 @@ button {
     display: block;
   }
 
-  .about,
   .contact {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1648,13 +2089,124 @@ button {
 }
 
 @media (max-width: 620px) {
-  .svc {
-    --w: min(270px, 74vw);
-    --r: 150px;
+  /* Phones: a short landscape badge on top (initials beside the name, facts in two columns, no barcode),
+     and each commit on one short line without its hash, so the section stays compact. */
+  .about-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
-  .svc-card {
-    min-height: 330px;
+  .badge-hang {
+    padding-top: 26px;
+  }
+
+  .badge-hang::before,
+  .badge-hang::after {
+    top: -22px;
+    height: 58px;
+  }
+
+  .id-badge {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 10px;
+    padding-bottom: 14px;
+    transform: rotate(-1.5deg);
+  }
+
+  .id-badge::before {
+    top: -22px;
+    width: 40px;
+    height: 32px;
+    margin-left: -20px;
+  }
+
+  .id-badge-top {
+    grid-column: 1 / -1;
+    height: 30px;
+  }
+
+  .id-badge-ini {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    width: 48px;
+    height: 48px;
+    margin: -16px 0 0 14px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .id-badge h3 {
+    grid-column: 2;
+    margin: 8px 14px 0 0;
+    font-size: 16px;
+  }
+
+  .id-badge-role {
+    grid-column: 2;
+    margin: 0 14px 0 0;
+    font-size: 12.5px;
+  }
+
+  .id-badge dl {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 12px 14px 0;
+  }
+
+  .id-badge dl div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .id-badge dd {
+    font-size: 12.5px;
+  }
+
+  .id-badge-code,
+  .commit-hash {
+    display: none;
+  }
+
+  .commits {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .commit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+  }
+
+  .commit p {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .commit-when {
+    order: 2;
+    margin-left: 0;
+  }
+
+  .about-tags {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Phones: narrower cards, the side cards tucked in closer. */
+  .svc {
+    --w: min(260px, 72vw);
+    --spread: 78px;
+    --tilt: 42deg;
+  }
+
+  .svc-prev {
+    left: 6px;
+  }
+
+  .svc-next {
+    right: 6px;
   }
 
   .nav {

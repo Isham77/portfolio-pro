@@ -1,6 +1,7 @@
 import { isTodo, resumeHref, shown, site, tidy, visible } from "@/content/site";
 import Console from "./Console";
 import Icon, { IconName } from "./Icons";
+import AboutStory from "./AboutStory";
 import ProjectCard from "./ProjectCard";
 import ServiceCarousel from "./ServiceCarousel";
 import SkillTree from "./SkillTree";
@@ -98,43 +99,7 @@ export default function Sheets() {
 
       <section className="sheet" id="about">
         <Head no="01" eyebrow="About" title="A bit about me" />
-        <div className="about">
-          <div className="about-main">
-            <div className="prose" data-reveal>
-              {site.about.map((p) => (
-                <p key={p}>
-                  <T>{p}</T>
-                </p>
-              ))}
-            </div>
-            <div className="about-points" data-reveal>
-              <div>
-                <h3>Focused on</h3>
-                <ul className="tags">
-                  {site.focus.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Currently learning</h3>
-                <ul className="tags tags-soft">
-                  {site.learning.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-          <dl className="card facts-card" data-reveal>
-            {site.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <AboutStory />
       </section>
 
       <section className="sheet" id="services">

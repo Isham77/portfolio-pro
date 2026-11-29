@@ -43,11 +43,18 @@ export const site = {
     "Software engineer building secure payment and transaction-based applications with Java, Spring Boot, Python and React.",
   /** The short opening paragraph of the About section. */
   about: [
-    "I'm a software engineer with 2 years of experience building secure payment and transaction-based applications, from a US fintech platform to a financial kiosk running on ATM hardware.",
+    "I'm a software engineer with 2 years of experience building secure payment and transaction-based applications, from a US fintech platform to a financial kiosk running on ATM hardware. Looking for backend roles in Java/Spring Boot or Python.",
   ],
   /** Shown as tag rows under the About paragraph. */
   focus: ["API design", "Authentication & authorization", "System integration", "Reliable transaction flows"],
   learning: ["FastAPI", "Django", "Microservices", "AWS", "CI/CD", "Kafka", "Redis"],
+  /** The About section's story, told as commits from oldest to newest (the last one is the current "HEAD"). */
+  story: [
+    { hash: "0e4d1a7", when: "2023", type: "init", text: "B.E. Computer Science, VTU" },
+    { hash: "3b71f20", when: "Dec 2024", type: "chore", text: "joined Raasoft" },
+    { hash: "5c8a4e9", when: "2025", type: "feat", text: "ATM kiosk + US fintech payments" },
+    { hash: "7d2e0b1", when: "now · HEAD", type: "feat", text: "secure APIs, auth, integration" },
+  ],
 
   /** The small cards next to the robot at the top of the page. */
   stats: [
@@ -69,7 +76,7 @@ export const site = {
 
   /** The card beside the About text. */
   facts: [
-    { label: "Role", value: "Software Engineer at Raasoft" },
+    { label: "Company", value: "Raasoft Pvt Infotech" },
     { label: "Based in", value: "Mangaluru, India" },
     { label: "Studied", value: "B.E. Computer Science, VTU (2023)" },
   ],
@@ -84,18 +91,22 @@ export const site = {
   services: [
     {
       icon: "monitor",
+      /** The drawing at the top of the card in What I do: "code", "web" or "pay". */
+      cover: "code",
       title: "Backend APIs",
       text: "REST APIs in Java and Spring Boot, secured with Spring Security, with clean authentication and session handling.",
       tags: ["Java", "Spring Boot", "Spring Security"],
     },
     {
       icon: "package",
+      cover: "web",
       title: "Full-stack applications",
       text: "React, Redux and Vue.js front ends wired to the APIs behind them, from the first screen to production.",
       tags: ["React", "TypeScript", "Vue.js"],
     },
     {
       icon: "cpu",
+      cover: "pay",
       title: "Payments and integrations",
       text: "Transaction-safe payment flows and system integration, from fintech payment APIs to ATM hardware.",
       tags: ["Python", "C# / .NET", "WebView2"],
